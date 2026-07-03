@@ -1,0 +1,149 @@
+/* ==========================================================================
+   1. VARIABLES & CONFIGURATION GLOBALE
+   ========================================================================== */
+:root {
+    --bg-dark: #0f172a;       /* Fond principal ultra sombre */
+    --bg-light: #1e293b;      /* Fond des cartes et sections */
+    --bg-lighter: #334155;    /* Fond des barres de progression */
+    --text-primary: #ffffff;  /* Texte principal */
+    --text-secondary: #94a3b8;/* Texte secondaire atténué */
+    --primary-color: #38bdf8; /* Cyan / Bleu néon */
+    --primary-hover: #0ea5e9; /* Bleu néon plus foncé pour le survol */
+    --shadow-medium: rgba(0, 0, 0, 0.4);
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+}
+
+html {
+    font-size: 62.5%; /* Permet d'aligner le rem (1rem = 10px) pour tes styles existants */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-size: 1.6rem;
+}
+
+/* Titres globaux Bootstrap Overrides */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+}
+
+section {
+    padding: 10rem 10% 2rem;
+}
+
+/* ==========================================================================
+   2. EFFET PARTICULES (ARRIÈRE-PLAN)
+   ========================================================================== */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.4;
+    box-shadow: 0 0 10px var(--primary-color);
+    animation: float Up linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION RESPONSIVE
+   ========================================================================== */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 10%;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+#header.scrolled {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.5rem 10%;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.logo:hover {
+    color: var(--primary-color);
+}
+
+#nav {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+}
+
+.nav-link {
+    font-size: 1.7rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* Bouton Contactez-moi arrondi */
+.nav-link.rond {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.8rem 2rem;
+    border-radius: 5rem;
+    font-weight: 600;
+}
+
+.nav-link.rond:hover {
+    background: var(--primary-color);
+    color: var(--text-primary);
+}
